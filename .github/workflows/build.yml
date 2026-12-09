@@ -20,4 +20,10 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
       - name: Build and run repository smoke tests
-        run: mvn -B verify -Dcoreprotect.testSourceDirectory=src/ciTest/java -DfailIfNoTests=true
+        run: mvn -B clean install -Dcoreprotect.testSourceDirectory=src/ciTest/java -DfailIfNoTests=true
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: CoreProtect-Paper-26.3
+          path: target/CoreProtect-25.0.jar
+          if-no-files-found: error
